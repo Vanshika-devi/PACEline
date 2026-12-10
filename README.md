@@ -1,606 +1,655 @@
-# PACEline
+<p align="center">
 
+# PACEline
 ### Voice AI That Listens at Your Pace.
 
-\<p align="center">   \<strong>An adaptive, accessibility-first voice interaction system for people who stutter or experience speech disfluencies.\</strong> \</p>
+</p>
 
-\<p align="center">   \<em>Listen. Understand. Adapt.\</em> \</p>
+<p align="center">
+  <strong>An adaptive, accessibility-first voice AI system for more inclusive telephone conversations.</strong>
+  <br />
+  Real-Time Voice AI · Speech Disfluency Detection · Adaptive Turn-Taking · Conversational Recovery
+</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Status-In%20Development-orange](https://img.shields.io/badge/Status-In%20Development-orange)" />   \<img src="[https://img.shields.io/badge/JavaScript-Frontend-yellow?logo=javascript](https://img.shields.io/badge/JavaScript-Frontend-yellow?logo=javascript)" />   \<img src="[https://img.shields.io/badge/Python-Backend-3776AB?logo=python&logoColor=white](https://img.shields.io/badge/Python-Backend-3776AB?logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/PyTorch-ML%20Engine-EE4C2C?logo=pytorch&logoColor=white](https://img.shields.io/badge/PyTorch-ML%20Engine-EE4C2C?logo=pytorch\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Twilio-Voice%20Infrastructure-F22F46?logo=twilio&logoColor=white](https://img.shields.io/badge/Twilio-Voice%20Infrastructure-F22F46?logo=twilio\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/License-MIT-blue.svg](https://img.shields.io/badge/License-MIT-blue.svg)" /> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?logo=pytorch&logoColor=white" />
+  <img src="https://img.shields.io/badge/Twilio-Voice%20Infrastructure-F22F46?logo=twilio&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/Status-In%20Development-orange" />
+</p>
 
 ---
 
-## Overview
+## 1. Overview
 
-Conventional voice AI systems are generally designed around fluent, continuous and predictable speech.
+Traditional voice AI systems are designed around fluent, continuous, and predictable speech.
 
-For people who stutter or experience speech disfluencies, this creates additional barriers when interacting with automated telephone services.
+But not everyone communicates in the same way.
 
-A pause may be interpreted as the end of a sentence. Repetitions or prolonged sounds may affect speech recognition. When recognition fails, the system may interrupt the caller, request the entire sentence again, or lose the context of the conversation.
+People who stutter or experience speech disfluencies may use repetitions, prolonged sounds, blocks, and extended pauses while speaking. Conventional automated voice systems can mistake these patterns for the end of an utterance, misinterpret spoken words, interrupt callers, or repeatedly request that they start again.
 
-**PACEline addresses this accessibility gap by adapting the voice agent to the speaker rather than forcing the speaker to adapt to the agent.**
+**PACEline addresses this accessibility gap by adapting the voice agent to the speaker instead of expecting the speaker to adapt to the machine.**
 
-PACEline is an AI-powered telephone interaction system that combines real-time audio processing, PyTorch-based speech-disfluency analysis and adaptive conversational control to make automated voice interactions more inclusive.
+PACEline is a real-time, telephone-based AI system that combines speech-disfluency-aware audio processing, adaptive conversational timing, and context-preserving recovery to make automated voice interactions more inclusive.
 
-Instead of treating every pause as the end of an utterance, PACEline aims to recognise speech patterns, adapt its response timing and recover intelligently when speech recognition is uncertain.
+Its central objective is simple:
 
-The initial implementation will demonstrate these capabilities through an accessible appointment-booking telephone agent.
+> Build a voice agent that recognises when someone may need more time, listens without unnecessary interruption, and recovers intelligently when speech recognition fails.
 
-## The Problem
+## 2. The Problem
 
-Automated voice systems can create three closely connected accessibility problems:
+Conventional voice assistants often assume that:
 
-### 1. Premature Speech Interruption
+- Speech will be delivered fluently and continuously.
+- Pauses indicate that the speaker has finished.
+- Repeated sounds or words are recognition errors.
+- Every caller can respond within a fixed time window.
+- A misunderstood sentence should simply be repeated.
 
-People who stutter may experience repetitions, prolonged sounds, blocks and pauses while speaking.
+These assumptions create multiple accessibility barriers.
 
-Conventional voice systems can interpret these patterns as silence or the end of a sentence, resulting in premature responses and interrupted conversations.
+### Problem 1 — Premature speech interruption
 
-### 2. Speech Recognition Failures
+Automated systems may interpret pauses, blocks, or prolonged sounds as the end of a caller's turn.
 
-Speech disfluencies can make automatic speech recognition less reliable.
+Consequently, callers can be interrupted before completing their thoughts.
 
-Repetitions, incomplete words and prolonged sounds may lead to incorrect transcriptions, missing information or misunderstood requests.
+### Problem 2 — Speech recognition failures
 
-### 3. Poor Conversation Recovery
+Repetitions, prolongations, blocks, and other disfluencies can reduce recognition reliability and cause important parts of a spoken request to be lost or misinterpreted.
 
-When a voice agent fails to understand a caller, it often asks them to repeat an entire sentence.
+### Problem 3 — Inadequate conversational recovery
 
-This creates unnecessary effort, disrupts conversational flow and may cause users to abandon the interaction.
+When a voice assistant misunderstands someone, it may request the entire sentence again, discard previous context, or restart the interaction.
 
-### The Central Problem
+This increases the effort required to complete even a simple task.
 
-> Existing voice AI systems expect people to adapt to machines instead of making machines adaptable to the way people communicate.
+### The underlying problem
 
-## Our Approach
+These are not isolated failures. They are connected consequences of voice systems that are insufficiently adaptable to different speech patterns.
 
-PACEline introduces an adaptive conversational architecture with three interconnected intelligence layers.
+**PACEline aims to address the entire interaction cycle: listening, understanding, and responding.**
 
-### 1. Listen — Speech Disfluency Analysis
+## 3. Our Solution
 
-A PyTorch-based audio classification model analyses incoming speech for selected disfluency patterns.
+PACEline introduces three integrated intelligence layers.
 
-The initial classification targets include:
+| Layer | Responsibility | Approach |
+|---|---|---|
+| Listen | Analyse incoming speech patterns | PyTorch-based audio classification |
+| Understand | Process speech and preserve conversational context | Speech recognition and contextual processing |
+| Adapt | Decide when and how to respond | Adaptive turn-taking and recovery policies |
+
+### A. Disfluency-aware speech processing
+
+A PyTorch model analyses incoming audio for selected speech-disfluency patterns, including:
 
 - Sound and syllable repetitions.
 - Word repetitions.
-- Prolongations.
-- Blocks and extended pauses.
+- Prolonged sounds.
+- Blocks and extended speech pauses.
 
-The model's output provides additional information to the conversational controller about the caller's speech.
+The model produces predictions and confidence estimates that can inform the conversation policy.
 
-It is designed to support interaction decisions, not diagnose speech disorders or determine what a caller intended to say.
+It is not intended to diagnose stuttering or determine a caller's medical condition.
 
-### 2. Understand — Context-Aware Speech Processing
+### B. Adaptive turn-taking
 
-The speech-processing layer works with the recognised transcript and conversation context.
+Instead of relying exclusively on fixed silence thresholds, PACEline combines audio observations, speech-recognition information, and conversation state to decide whether the caller may still be speaking.
 
-Its responsibilities include:
+Possible responses include:
 
-- Preserving partial conversational information.
-- Identifying uncertain or incomplete speech recognition results.
-- Avoiding unnecessary requests to repeat entire sentences.
-- Asking focused clarification questions.
-- Maintaining the current conversation state.
+- Allowing additional speaking time.
+- Avoiding premature interruption.
+- Providing brief reassurance when appropriate.
+- Waiting for clearer evidence that the caller has finished.
 
-### 3. Adapt — Intelligent Turn-Taking
+### C. Context-aware conversational recovery
 
-The adaptive conversation controller uses speech analysis and recognition confidence to determine how the agent should respond.
+When recognition is uncertain, PACEline aims to preserve what has already been understood.
 
-Its responsibilities include:
+Instead of repeatedly asking callers to repeat an entire request, it can:
 
-- Adjusting the waiting period before responding.
-- Avoiding premature interruptions.
-- Handling incomplete utterances.
-- Preserving conversation context.
-- Recovering gracefully from recognition failures.
+- Identify the uncertain portion.
+- Ask a focused clarification question.
+- Confirm important details before taking action.
+- Preserve previously understood information.
 
-The objective is to create a telephone interaction that gives callers more control over conversational pacing.
+The system must never guess critical information such as names, dates, or appointment details.
 
----
+## 4. Example Interaction
 
-## System Architecture
+**Scenario:** A caller wants to book an appointment.
 
-PACEline is designed around a real-time audio-processing pipeline.
+| Conventional voice assistant | PACEline |
+|---|---|
+| Caller: "I... I need to book a..." | Caller: "I... I need to book a..." |
+| Agent: "Sorry, I didn't understand." | Agent: "Take your time. I'm listening." |
+| Caller must repeat the request. | Caller completes the request. |
+| Conversation may lose context. | Previously understood context is preserved. |
+| Caller experiences unnecessary friction. | Agent adapts its conversational timing. |
+
+The objective is not to make someone speak differently.
+
+It is to make the automated system respond more appropriately.
+
+## 5. System Architecture
 
 ```mermaid
 flowchart TD
-    A["Caller"] --> B["Twilio Phone Number"]
-    B --> C["Twilio Media Streams"]
-    C --> D["Real-Time Audio Backend"]
+    A[Caller] --> B[Twilio Phone Number]
+    B --> C[Twilio Media Streams]
+    C --> D[FastAPI Audio Gateway]
 
-    D --> E["Audio Preprocessing"]
-    E --> F["PyTorch Disfluency Classifier"]
+    D --> E[Audio Preprocessing]
+    E --> F[PyTorch Disfluency Detection]
 
-    F --> G["Speech Event Analysis"]
-    G --> H["Speech Recognition"]
-    
-    H --> I["Conversation Context Manager"]
-    G --> J["Adaptive Turn-Taking Controller"]
-    I --> J
+    D --> G[Speech Recognition]
+    F --> H[Adaptive Conversation Engine]
+    G --> H
 
-    J --> K["AI Conversation Agent"]
-    K --> L["Response Generation"]
-    L --> M["Streaming Text-to-Speech"]
-    M --> C
-    C --> B
-    B --> A
+    H --> I[Conversation State Manager]
+    I --> J{Response Decision}
+
+    J -->|Continue Listening| D
+    J -->|Clarification Needed| K[Context-Aware Recovery]
+    J -->|Caller Finished| L[AI Agent]
+
+    K --> D
+    L --> M[Appointment Booking Workflow]
+    M --> N[Response Generation]
+    N --> O[Twilio Audio Output]
+    O --> A
 ```
 
-### Processing Pipeline
+### Architectural components
 
-1. A caller initiates a telephone call to the PACEline Twilio number.
-2. Twilio streams incoming audio to the backend.
-3. Audio is preprocessed into the format required by the speech-analysis model.
-4. The PyTorch model analyses selected speech-disfluency patterns.
-5. Speech recognition generates partial or final transcription results.
-6. The conversation controller combines speech-analysis signals and recognition information.
-7. The agent determines whether to wait, clarify or respond.
-8. The generated response is converted to speech and delivered through Twilio.
+**1. Telephony Layer**
 
-The architecture is intended to support low-latency, bidirectional audio streaming and interruption-aware response handling.
+- Twilio phone number.
+- Bidirectional Media Streams.
+- Real-time audio transport.
+- Call lifecycle management.
 
----
+**2. Audio Processing Layer**
 
-## Technology Stack
+- Audio decoding and preprocessing.
+- Sample-rate conversion.
+- Audio segmentation.
+- Feature extraction.
+- PyTorch inference.
 
-| Component          | Technology           | Responsibility                             |
-| ------------------ | -------------------- | ------------------------------------------ |
-| Telephony          | Twilio               | Incoming calls and telephone connectivity  |
-| Audio transport    | Twilio Media Streams | Bidirectional real-time audio              |
-| Backend            | Python, FastAPI      | API and real-time processing               |
-| Machine Learning   | PyTorch              | Speech-disfluency classification           |
-| Audio processing   | NumPy, Librosa       | Audio preprocessing and feature extraction |
-| Speech recognition | Streaming STT        | Speech-to-text conversion                  |
-| Conversational AI  | LLM                  | Context-aware conversation                 |
-| Speech generation  | Streaming TTS        | Spoken responses                           |
-| Frontend           | React, Vite          | Monitoring and interaction dashboard       |
-| Database           | PostgreSQL           | Appointment and conversation metadata      |
-| Testing            | PyTest               | Backend and model evaluation               |
+**3. Speech Intelligence Layer**
 
-*The exact speech recognition, LLM and TTS providers will be selected after latency, pricing, audio compatibility and privacy testing.*
+- Speech recognition.
+- Disfluency detection.
+- Partial transcript handling.
+- Confidence-aware processing.
 
----
+**4. Adaptive Conversation Engine**
 
-## Machine Learning
+- Dynamic waiting policies.
+- Interruption prevention.
+- Conversation state management.
+- Context-preserving clarification.
+- Graceful fallback behaviour.
 
-### PyTorch Speech Disfluency Classifier
+**5. Application Layer**
 
-The machine-learning component is intended to identify selected speech-disfluency patterns from short audio segments.
+- Appointment-booking workflow.
+- Input validation.
+- Confirmation handling.
+- Transaction persistence.
 
-Unlike a conventional voice activity detector, the classifier will focus on speech patterns relevant to adaptive conversational timing.
+## 6. Machine Learning Component
 
-### Initial Classification Targets
+### PyTorch-based speech-disfluency detection
 
-| Class             | Description                                    |
-| ----------------- | ---------------------------------------------- |
-| Sound repetition  | Repetition of an individual sound              |
-| Word repetition   | Repetition of a complete word                  |
-| Prolongation      | Extended production of a sound                 |
-| Block             | Interruption or difficulty initiating speech   |
-| Other / uncertain | Patterns the model cannot confidently classify |
+The ML component is designed to identify acoustic patterns associated with selected speech disfluencies.
 
-The classification scheme will be refined according to dataset labels and annotation reliability.
+**Initial classification targets:**
+
+| Class | Description |
+|---|---|
+| Sound repetition | Repetition of an individual sound |
+| Word repetition | Repetition of a word or syllable |
+| Prolongation | Extended production of a sound |
+| Block | A disruption or interruption in speech production |
+| Other / uncertain | Speech that does not confidently fit the selected categories |
+
+The initial model will be deliberately scoped to distinguishable event categories rather than claim complete speech-disorder recognition.
+
+### Proposed model pipeline
+
+```text
+Incoming Audio
+      |
+      v
+Audio Normalization
+      |
+      v
+Segmentation
+      |
+      v
+Acoustic Feature Extraction
+      |
+      v
+PyTorch Model
+      |
+      v
+Disfluency Predictions
+      |
+      v
+Confidence Estimation
+      |
+      v
+Adaptive Conversation Policy
+```
+
+### Initial model architecture
+
+The architecture will be selected through experimentation.
+
+Potential components include:
+
+- Log-Mel spectrograms for acoustic representation.
+- CNN-based feature extraction.
+- Temporal modelling for sequential speech patterns.
+- A classification head for selected disfluency categories.
+
+A compact CNN or CNN-based temporal model will be considered first to keep inference practical.
 
 ### Dataset
 
 **SEP-28k — Stuttering Events in Podcasts**
 
-SEP-28k is a research dataset containing approximately 28,000 short audio clips annotated for stuttering-related events.
+SEP-28k is a research dataset containing approximately 28,000 audio segments annotated for stuttering-related events.
 
-It provides a potential starting point for developing and evaluating the initial classifier.
+It provides a starting point for investigating:
 
-Dataset documentation and licensing will be reviewed before incorporating any data or derived model weights into a public release.
+- Repetitions.
+- Prolongations.
+- Blocks.
+- Other speech events.
 
-Dataset reference: [https://github.com/microsoft/SEP28k](https://github.com/microsoft/SEP28k)
+Dataset availability, annotation scope, licensing, and underlying audio access must be verified before use. The dataset's CC BY-NC 4.0 terms require particular attention before distributing trained weights or using it in commercial contexts.
 
-### Proposed Model Development
+Dataset reference:
 
-1. Dataset inspection and annotation analysis.
-2. Audio preprocessing and segmentation.
-3. Baseline feature extraction.
-4. PyTorch model development.
-5. Speaker-independent training and evaluation.
-6. Confidence calibration.
-7. Evaluation under simulated telephone audio conditions.
-8. Integration with the real-time conversational controller.
+https://github.com/apple/ml-stuttering-events
 
-### Evaluation Metrics
+### Model evaluation
 
-- Precision, recall and F1-score for each class.
+The model will be evaluated using:
+
+- Precision.
+- Recall.
+- Macro F1-score.
+- Per-class performance.
 - Confusion matrix.
-- False-positive and false-negative rates.
-- Speaker-independent generalisation.
-- Robustness to telephone-quality audio.
 - Inference latency.
 
-The model will not be considered successful based solely on its classification accuracy. Its usefulness must also be demonstrated through improvements in real conversational behaviour.
+Speaker-separated evaluation will be prioritised to reduce speaker leakage between training and test data.
 
----
+Additional testing will investigate the effect of telephone-quality audio, including 8 kHz sampling and μ-law encoding.
 
-## Adaptive Conversation Engine
+**Important:** Disfluency detection alone cannot determine whether a person has finished speaking. It is one signal within a broader turn-taking system.
 
-The adaptive conversation engine connects speech analysis with the voice agent's response policy.
+## 7. Adaptive Conversation Engine
 
-Its purpose is to determine when the system should wait, respond or request clarification.
+The adaptive engine connects the ML model with the actual voice interaction.
 
-### Example Interaction
+Its purpose is to make the agent's behaviour responsive to the caller's speech rather than relying on a single fixed endpointing threshold.
 
-**Conventional voice agent**
+### Example decision logic
 
-```text
-Caller:
-"I... I... I need to book a..."
+```python
+def decide_next_action(
+    speech_confidence,
+    disfluency_confidence,
+    silence_duration,
+    conversation_state
+):
+    if conversation_state == "awaiting_confirmation":
+        return "WAIT_OR_CONFIRM"
 
-Agent:
-"Sorry, I didn't understand.
-Please repeat your request."
+    if speech_confidence < 0.4:
+        return "REQUEST_CLARIFICATION"
+
+    if disfluency_confidence > 0.7:
+        return "ALLOW_ADDITIONAL_TIME"
+
+    if silence_duration < 1.5:
+        return "CONTINUE_LISTENING"
+
+    return "PROCESS_UTTERANCE"
 ```
 
-**PACEline**
+This is illustrative policy logic, not the final production algorithm.
+
+The actual implementation will use temporal evidence, model calibration, recognition state, configurable waiting limits, and explicit caller controls.
+
+### Design principles
+
+- Never treat a single model prediction as definitive.
+- Do not confuse every pause with a speech block.
+- Avoid excessive reassurance or unnatural agent responses.
+- Allow callers to request more time.
+- Keep a maximum safety timeout to prevent indefinite waiting.
+- Preserve conversation context across clarification attempts.
+
+## 8. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Main backend and ML language |
+| PyTorch | Speech-disfluency detection |
+| FastAPI | Asynchronous application backend |
+| Twilio Media Streams | Real-time telephone audio |
+| WebSockets | Bidirectional audio communication |
+| Speech recognition | Transcription and partial transcripts |
+| LLM | Conversational reasoning and workflow interaction |
+| PostgreSQL | Appointment and application data |
+| React | Optional monitoring and evaluation dashboard |
+| Docker | Reproducible deployment and services |
+| Pytest | Backend and model integration testing |
+
+The exact speech-recognition and text-to-speech providers will be selected based on latency, compatibility, privacy, and cost.
+
+## 9. Privacy and Responsible AI
+
+PACEline processes voice data, which can contain sensitive personal information.
+
+Privacy is therefore a core architectural requirement.
+
+### Privacy principles
+
+**No permanent voice recording by default**
+
+Raw call audio should be processed in memory and discarded after the relevant processing stage.
+
+**No speaker identification**
+
+PACEline does not need to identify callers by their voice.
+
+**No medical diagnosis**
+
+The model detects selected acoustic patterns. It must not label a caller as having a speech disorder.
+
+**Minimal data collection**
+
+Only information required to complete the caller's requested workflow should be retained.
+
+**No public voice profiles**
+
+Voice samples and individual speech characteristics must never be exposed through a public interface.
+
+**Explicit consent**
+
+Any additional recording or research-data collection requires informed consent and an appropriate retention policy.
+
+**Human control**
+
+Callers should have access to repetition, keypad input, and other ways of completing the interaction.
+
+### Responsible model behaviour
+
+The system must be designed to avoid treating its predictions as facts about an individual.
+
+Low-confidence predictions should result in conservative behaviour rather than aggressive intervention.
+
+## 10. Evaluation Strategy
+
+PACEline will be evaluated against a conventional voice-agent baseline using the same test scenarios.
+
+| Metric | What it measures |
+|---|---|
+| Premature interruption rate | How frequently the agent interrupts before the caller has finished |
+| Disfluency detection F1 | Quality of the PyTorch model |
+| Recognition error rate | Accuracy of recognised speech |
+| Recovery success rate | How often the agent recovers without restarting |
+| Task completion rate | Whether the caller completes the intended workflow |
+| Response latency | Time taken to respond after the caller finishes |
+| Caller effort | Repetitions and clarification requests required |
+
+### Key experiment
+
+Compare two agents:
+
+1. A baseline voice agent using conventional turn-taking.
+2. PACEline using disfluency-aware audio processing and adaptive conversation policies.
+
+The same controlled scenarios should be used for both.
+
+The objective is to establish whether adaptive processing reduces premature interruptions without creating excessive response delays or unnecessary false detections.
+
+No performance improvement will be claimed without measured experimental results.
+
+## 11. Demonstration Workflow
+
+The initial demonstration will use an appointment-booking workflow.
+
+1. The caller dials the PACEline Twilio number.
+2. The agent introduces itself and explains that the caller can take their time.
+3. The caller makes a request using a speech pattern containing repetitions or pauses.
+4. The PyTorch model processes the audio.
+5. The conversation engine adjusts its turn-taking behaviour.
+6. The caller completes the request.
+7. If any information remains uncertain, the agent asks a focused clarification question.
+8. The booking is completed and confirmed.
+
+The demonstration will include a comparison with a baseline agent to make the accessibility improvement observable.
+
+## 12. Project Roadmap
+
+### Phase 1 — Research and validation
+
+- [ ] Study speech-disfluency research.
+- [ ] Verify SEP-28k licensing and audio availability.
+- [ ] Define the model's initial classification scope.
+- [ ] Establish a conventional voice-agent baseline.
+- [ ] Define privacy and consent requirements.
+
+### Phase 2 — Machine learning
+
+- [ ] Prepare the permitted training data.
+- [ ] Build audio preprocessing pipeline.
+- [ ] Implement a PyTorch baseline classifier.
+- [ ] Train and evaluate the model.
+- [ ] Perform speaker-separated validation.
+- [ ] Test inference on telephone-quality audio.
+
+### Phase 3 — Twilio integration
+
+- [ ] Configure the Twilio voice number.
+- [ ] Implement bidirectional Media Streams.
+- [ ] Build FastAPI WebSocket audio handling.
+- [ ] Implement audio preprocessing and streaming.
+- [ ] Integrate speech recognition and speech generation.
+- [ ] Handle interruptions and call lifecycle events.
+
+### Phase 4 — Adaptive intelligence
+
+- [ ] Implement adaptive waiting policies.
+- [ ] Integrate model predictions into turn-taking.
+- [ ] Implement context-preserving clarification.
+- [ ] Add safe fallbacks and caller controls.
+- [ ] Test different speech scenarios.
+
+### Phase 5 — Complete application
+
+- [ ] Implement appointment booking.
+- [ ] Add persistence and input validation.
+- [ ] Implement privacy-conscious logging.
+- [ ] Add monitoring and latency measurements.
+- [ ] Perform end-to-end testing.
+
+### Phase 6 — Hackathon submission
+
+- [ ] Deploy a publicly accessible demonstration.
+- [ ] Prepare a live-call test number.
+- [ ] Publish source code under an open-source licence.
+- [ ] Write technical documentation.
+- [ ] Record a demonstration video under three minutes.
+- [ ] Publish measured evaluation results.
+
+## 13. Repository Structure
 
 ```text
-Caller:
-"I... I... I need to book a..."
-
-PACEline:
-"Take your time. I'm listening."
-
-Caller:
-"...doctor's appointment for tomorrow."
-
-PACEline:
-"Certainly. What time would you prefer?"
-```
-
-The example illustrates the intended interaction, not a claim of completed functionality.
-
-### Adaptive Decision Policy
-
-| Input condition                     | Intended system behaviour                  |
-| ----------------------------------- | ------------------------------------------ |
-| Possible ongoing speech             | Continue listening                         |
-| Repetition or prolongation detected | Avoid premature turn completion            |
-| Uncertain transcription             | Request focused clarification              |
-| Partially recognised sentence       | Preserve useful context                    |
-| Caller finishes speaking            | Generate an appropriate response           |
-| Recognition failure                 | Recover without restarting the interaction |
-
-The system must also account for false detections, background noise and ordinary conversational pauses. Speech-disfluency classification alone must never be treated as definitive evidence that a caller is still speaking.
-
----
-
-## Privacy and Responsible AI
-
-Voice data can contain sensitive personal information. Privacy is therefore a core architectural requirement.
-
-PACEline follows a privacy-first design:
-
-- No permanent call recording by default.
-- Process audio in memory wherever practical.
-- Avoid storing raw voice recordings unless the caller explicitly consents to a defined research or testing purpose.
-- Do not create public voice profiles.
-- Do not identify callers by their voice.
-- Do not infer or store a medical diagnosis.
-- Store only information required for the requested transaction.
-- Provide an option to repeat, clarify or use keypad-based interaction.
-- Apply access controls and retention limits to stored conversation data.
-
-### Responsible AI Principles
-
-PACEline is an accessibility tool, not a diagnostic or speech-therapy system.
-
-It does not attempt to correct, suppress or imitate the caller's natural speech.
-
-The system must not assume that every person who pauses is stuttering, or that every person who stutters needs the same conversational settings.
-
-The caller should remain in control of the interaction.
-
----
-
-## Initial Use Case: Accessible Appointment Booking
-
-The first working implementation will use appointment booking as a controlled, measurable demonstration of accessible telephone interaction.
-
-### Workflow
-
-1. The caller dials the PACEline number.
-2. The agent introduces itself and explains the interaction.
-3. The caller requests an appointment.
-4. PACEline adapts its turn-taking behaviour while processing the speech.
-5. The agent asks for any missing information.
-6. The caller confirms the appointment details.
-7. The system creates an appointment record.
-8. The agent confirms the booking.
-
-The appointment workflow provides a practical way to evaluate whether adaptive speech handling improves task completion.
-
----
-
-## Evaluation and Benchmarking
-
-PACEline will be evaluated against a conventional voice-agent baseline.
-
-Both systems should use the same test scenarios, audio conditions and underlying task.
-
-| Metric                      | What it measures                                              |
-| --------------------------- | ------------------------------------------------------------- |
-| Premature interruption rate | How often the agent interrupts before the caller has finished |
-| Recognition error rate      | Accuracy of recognised speech                                 |
-| Recovery success rate       | Ability to recover from uncertain recognition                 |
-| Task completion rate        | Percentage of successfully completed interactions             |
-| Repetition burden           | How often callers must repeat information                     |
-| Response latency            | Time taken to produce an appropriate response                 |
-| Caller experience           | Perceived ease and comfort of the interaction                 |
-
-The objective is not simply to produce a model with good offline accuracy. It is to demonstrate measurable improvements in the end-to-end telephone experience.
-
-Results will be published only after the corresponding experiments have been conducted.
-
----
-
-## Repository Structure
-
-The planned repository organisation is:
-
-```text
-PACEline/
+paceline/
 │
 ├── backend/
 │   ├── app/
-│   │   ├── main.py
 │   │   ├── api/
 │   │   ├── telephony/
 │   │   ├── audio/
+│   │   ├── speech/
 │   │   ├── conversation/
-│   │   ├── adaptive_engine/
-│   │   └── database/
+│   │   ├── workflows/
+│   │   ├── privacy/
+│   │   └── main.py
 │   │
-│   ├── tests/
-│   ├── requirements.txt
-│   └── Dockerfile
+│   └── tests/
 │
 ├── ml/
-│   ├── data/
-│   │   ├── README.md
-│   │   └── processed/
-│   │
-│   ├── notebooks/
-│   ├── src/
-│   │   ├── preprocessing/
-│   │   ├── models/
-│   │   ├── training/
-│   │   └── evaluation/
-│   │
-│   ├── checkpoints/
-│   └── requirements.txt
+│   ├── datasets/
+│   ├── preprocessing/
+│   ├── features/
+│   ├── models/
+│   ├── training/
+│   ├── evaluation/
+│   └── inference/
 │
 ├── frontend/
 │   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── hooks/
-│   │   └── services/
-│   └── package.json
+│   └── public/
+│
+├── experiments/
+│   ├── baseline/
+│   ├── adaptive/
+│   └── results/
 │
 ├── docs/
 │   ├── architecture.md
-│   ├── model-evaluation.md
+│   ├── model-card.md
 │   ├── privacy.md
-│   └── experiments.md
+│   └── evaluation.md
 │
 ├── scripts/
 ├── docker-compose.yml
+├── Dockerfile
+├── requirements.txt
 ├── .env.example
 ├── .gitignore
-├── LICENSE
 └── README.md
 ```
 
----
+## 14. Getting Started
 
-## Getting Started
-
-PACEline is under active development. The setup instructions below describe the intended development environment and will be updated as the implementation stabilises.
+PACEline is under development. The following setup describes the intended development environment; individual integrations will become available as their implementation is completed.
 
 ### Prerequisites
 
 - Python 3.11 or later.
-- Node.js and npm.
-- A Twilio account and telephone number.
-- A publicly reachable HTTPS endpoint for webhook and media-stream testing.
-- API credentials for the selected speech and conversational AI services.
 - Git.
+- A Twilio account and configured voice number.
+- A publicly reachable HTTPS endpoint for Twilio webhooks.
+- API credentials for the selected speech services.
 
-### 1. Clone the Repository
+### Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/PACEline.git
+git clone https://github.com/YOUR_USERNAME/paceline.git
 
-cd PACEline
+cd paceline
 ```
 
-### 2. Configure Environment Variables
+### Create a virtual environment
 
-Create a `.env` file using `.env.example`.
+```bash
+python -m venv .venv
+```
+
+Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+Linux/macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+### Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Configure environment variables
+
+Create a `.env` file based on `.env.example`.
 
 ```env
-# Twilio
 TWILIO_ACCOUNT_SID=
 TWILIO_AUTH_TOKEN=
 TWILIO_PHONE_NUMBER=
 
-# Backend
-BACKEND_HOST=0.0.0.0
-BACKEND_PORT=8000
-
-# AI Services
-LLM_API_KEY=
-STT_API_KEY=
-TTS_API_KEY=
-
-# Database
 DATABASE_URL=
 
-# Machine Learning
-MODEL_PATH=
-MODEL_CONFIDENCE_THRESHOLD=
+SPEECH_API_KEY=
+LLM_API_KEY=
+
+ENVIRONMENT=development
 ```
 
-Never commit credentials, private recordings or sensitive caller information.
+Never commit credentials or private call data.
 
-### 3. Backend Setup
+### Start the backend
 
 ```bash
-cd backend
-
-python -m venv .venv
+uvicorn app.main:app --reload
 ```
 
-Activate the virtual environment.
+The exact application entry point may change as the repository structure evolves.
 
-Windows:
+## 15. Research and References
 
-```bash
-.venv\Scripts\activate
-```
+- **SEP-28k: A Dataset for Stuttering Event Detection**  
+  https://github.com/apple/ml-stuttering-events
 
-Install dependencies:
+- **CHI research on voice assistants and people who stutter**  
+  https://doi.org/10.1145/3544548.3580782
 
-```bash
-pip install -r requirements.txt
-```
+- **Twilio Media Streams documentation**  
+  https://www.twilio.com/docs/voice/media-streams
 
-Start the backend when the application entry point is available:
+- **Twilio Conversation Relay documentation**  
+  https://www.twilio.com/docs/voice/conversationrelay
 
-```bash
-uvicorn app.main:app --reload --port 8000
-```
+Research and dataset licensing should be reviewed before redistributing data, model weights, or derived assets.
 
-### 4. Machine Learning Setup
+## 16. Why PACEline?
 
-```bash
-cd ml
+Accessibility should not depend on how quickly someone can speak.
 
-pip install -r requirements.txt
-```
+A voice interface should be able to accommodate different communication patterns without making users feel that their speech is a problem to be corrected.
 
-Dataset preparation, model training and evaluation commands will be documented as the ML pipeline is implemented.
+PACEline explores a different approach to voice AI: systems that listen more carefully, respond more thoughtfully, and adapt their behaviour to the person using them.
 
-### 5. Frontend Setup
-
-```bash
-cd frontend
-
-npm install
-
-npm run dev
-```
-
-### 6. Twilio Configuration
-
-Configure the Twilio telephone number to connect incoming calls to the deployed application.
-
-The backend will handle the voice webhook and establish the appropriate real-time media connection.
-
-For local development, expose the backend through a secure public tunnel.
+**The goal is not to change the speaker. It is to improve the listener.**
 
 ---
 
-## Development Roadmap
+<p align="center">
+  <strong>PACEline — Voice AI That Listens at Your Pace.</strong>
+  <br />
+  Building more inclusive conversations, one interaction at a time.
+</p>
 
-PACEline will be developed in focused stages.
-
-- [ ] **Phase 1 — Research and validation**
-
-  - [ ] Study existing accessibility research.
-  - [ ] Review SEP-28k annotations and licensing.
-  - [ ] Define the initial classification scope.
-  - [ ] Design the real-time audio pipeline.
-
-- [ ] **Phase 2 — Machine learning**
-
-  - [ ] Prepare and inspect the dataset.
-  - [ ] Develop a PyTorch baseline.
-  - [ ] Evaluate speaker-independent performance.
-  - [ ] Test telephone-quality audio robustness.
-
-- [ ] **Phase 3 — Voice infrastructure**
-
-  - [ ] Configure Twilio integration.
-  - [ ] Establish bidirectional audio streaming.
-  - [ ] Integrate speech recognition and speech generation.
-  - [ ] Implement interruption handling.
-
-- [ ] **Phase 4 — Adaptive intelligence**
-
-  - [ ] Integrate the disfluency classifier.
-  - [ ] Develop the adaptive turn-taking policy.
-  - [ ] Implement context-preserving clarification.
-  - [ ] Add conversation recovery.
-
-- [ ] **Phase 5 — Application workflow**
-
-  - [ ] Implement appointment booking.
-  - [ ] Build the monitoring dashboard.
-  - [ ] Add privacy and retention controls.
-  - [ ] Implement error handling and fallback behaviour.
-
-- [ ] **Phase 6 — Evaluation and release**
-
-  - [ ] Benchmark against a conventional voice agent.
-  - [ ] Measure interruption and task-completion rates.
-  - [ ] Conduct consent-based user testing.
-  - [ ] Publish technical results.
-  - [ ] Record the end-to-end demonstration.
-
----
-
-## Project Goals
-
-PACEline aims to demonstrate that accessibility can be built directly into the intelligence and interaction design of voice systems.
-
-The long-term direction is to make automated telephone services more adaptable to different communication patterns, without requiring callers to change their natural speech.
-
-The initial project focuses on people who stutter and experience speech disfluencies. Further accessibility requirements will only be introduced after appropriate research and validation.
-
-## Limitations
-
-- Speech-disfluency classification is probabilistic and can produce false detections.
-- Speech patterns vary across individuals, languages and speaking environments.
-- Public research datasets may not represent real telephone conversations.
-- Telephone audio compression can affect model performance.
-- PACEline is not a medical diagnostic or therapeutic tool.
-- The initial implementation will focus on a limited set of speech patterns and one controlled telephone workflow.
-
-## Contributing
-
-Contributions related to speech accessibility, audio processing, machine learning, real-time systems and inclusive interaction design are welcome.
-
-Before contributing:
-
-1. Open an issue describing the proposed change.
-2. Explain how the change supports the accessibility objective.
-3. Include reproducible tests where applicable.
-4. Avoid contributing personal voice recordings without appropriate consent and licensing.
-
-## License
-
-This project is intended to be released under the MIT License.
-
-Dataset licences and third-party model licences remain separate and must be respected. The repository licence does not grant rights to third-party datasets, recordings or model weights.
-
-## Acknowledgements
-
-- The researchers and contributors behind SEP-28k.
-- The speech-accessibility research community.
-- The open-source PyTorch ecosystem.
-- Twilio for its real-time voice infrastructure.
-
----
-
-\<p align="center">
-&#x20; \<strong>PACEline\</strong>
-&#x20; \<br/>
-&#x20; \<em>Technology should adapt to people, not the other way around.\</em>
-\</p>
+<p align="center">
+  Built with accessibility, responsible AI, and real-time voice engineering in mind.
+</p>
